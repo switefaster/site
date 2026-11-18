@@ -1,5 +1,6 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
+import { GlobExcludeDefault } from '@docusaurus/utils';
 import type * as Preset from '@docusaurus/preset-classic';
 
 import remarkMath from 'remark-math';
@@ -57,6 +58,9 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          exclude: process.env.NODE_ENV === 'production'
+            ? [...GlobExcludeDefault, 'wgpu-tutor/**']
+            : GlobExcludeDefault,
           remarkPlugins: [remarkMath],
           rehypePlugins: [
             rehypeWickContractions,
