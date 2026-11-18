@@ -161,7 +161,7 @@ $$
 
 The time order manifest itself and combined to a big one! After dividing by the normalization $\braket{\Omega}{\Omega}$, we are left with
 
-$$
+$$ #normalized-two-point-function
 \lim_{T\to (1-i\epsilon)\infty}\frac{\bra{0}T\left[\phi(x)\phi(y)\exp{\left\{i\int_{-T}^T \mathbf{H}_{\text{int}}(\tau) d\tau\right\}}\right]\ket{0}}{\bra{0}T\left[\exp{\left\{i\int_{-T}^T \mathbf{H}_{\text{int}}(\tau) d\tau\right\}}\right]\ket{0}}
 $$
 
@@ -227,7 +227,7 @@ $$
 \end{aligned}
 $$
 
-This applies to extending the conversion of time ordering immediately. Since, from the $n=2$ case, we know the commutation results in some normal ordered products multiplied by some propagators $D(x_i-x_j)$. Therefore, if we append a new field, the tuning of $\phi_+(x_{n+1})$ to the proper position yields more similar terms by removing one of the existing field and multiplying by a new propagator. Another technical issue is that we have fixed the time in order of $x_i$ in the derivation, but we generally work with time ordering surrounding field products with unknown time order. This can be easily mended, because we know if we consider $T\left[\phi(x_i)\phi(x_j)\right]$, we get $D(x_i-x_j)$ for $x^0_i>x^0_j$, and $D(x_j-x_i)$ for $x^0_i<x^0_j$, by the definition of time ordering and the virtue of our derivation. But this is simply the definition of the Feynman propagator the referenced equation! So, even with time ordering, everything still work by replacing $D$ using $D_F$. Hence, we can now officially state the celebrated **Wick Theorem**
+This applies to extending the conversion of time ordering immediately. Since, from the $n=2$ case, we know the commutation results in some normal ordered products multiplied by some propagators $D(x_i-x_j)$. Therefore, if we append a new field, the tuning of $\phi_+(x_{n+1})$ to the proper position yields more similar terms by removing one of the existing field and multiplying by a new propagator. Another technical issue is that we have fixed the time in order of $x_i$ in the derivation, but we generally work with time ordering surrounding field products with unknown time order. This can be easily mended, because we know if we consider $T\left[\phi(x_i)\phi(x_j)\right]$, we get $D(x_i-x_j)$ for $x^0_i>x^0_j$, and $D(x_j-x_i)$ for $x^0_i<x^0_j$, by the definition of time ordering and the virtue of our derivation. These two cases give the [piecewise definition of the Feynman propagator](./free-quantum-scalar-field.md#feynman-propagator-time-ordering), so each contraction in the time-ordered product contributes $D_F(x_i-x_j)$. Hence, we can now officially state the celebrated **Wick Theorem**
 
 :::info[Definition: Wick Contraction]
 $$
@@ -257,7 +257,7 @@ $$
 
 The benefit of Wick theorem is huge. Thanks to the normal order, we can immediately identify what actually contributes to the correlation functions: those contractions that leave no fields behind.
 
-For example, working up to first-order $\lambda$ in Dyson series for the numerator of the referenced equation
+For example, expanding the numerator of the [normalized two-point function](#normalized-two-point-function) through first order in $\lambda$ using the Dyson series gives
 
 $$
 \begin{aligned}

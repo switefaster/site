@@ -50,7 +50,10 @@ const config: Config = {
 
   themes: ['@docusaurus/theme-mermaid'],
 
-  plugins: ['./src/plugins/wickContractions/index.ts'],
+  plugins: [
+    './src/plugins/wickContractions/index.ts',
+    './src/plugins/equationReferences/index.ts',
+  ],
 
   presets: [
     [

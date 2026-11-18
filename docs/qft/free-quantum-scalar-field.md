@@ -106,7 +106,7 @@ So far, we have quantized the Klein-Gordon field and obtained a nice-looking fra
 
 With that being said, we push the operator to an arbitrary time $t$ using the time translation operator $e^{-i\mathbf{H}(t-t_0)}$
 
-$$
+$$ #scalar-field-mode-expansion
 \phi(x)\equiv\phi(t,\mathbf{x})=e^{i\mathbf{H}(t-t_0)}\phi(t_0,\mathbf{x})e^{-i\mathbf{H}(t-t_0)}=\int\frac{d^3\mathbf{p}}{(2\pi)^3\sqrt{2E_\mathbf{p}}}\left(a_\mathbf{p}e^{-ip\cdot x}+a^\dagger_\mathbf{p}e^{ip\cdot x}\right)
 $$
 
@@ -131,11 +131,11 @@ $$
 \end{aligned}
 $$
 
-In those lines we used $\comm{\crea ap}{\mathbf{H}^{n-1}}=\crea ap(\mathbf{H}+E_\mathbf{p})^{n-1}-\crea ap\mathbf{H}^{n-1}$ so as to inductively prove this identity for arbitrary $n$. Note that the essence of this commutation relation is to tell that $\mathbf{H}^n\crea ap=\crea ap(\mathbf{H}+E_\mathbf p)^n$. Then, $e^{i\mathbf{H}(t-t_0)}\crea{a}{p}e^{-i\mathbf{H}(t-t_0)}=\crea ape^{i(\mathbf{H}+E_\mathbf p)(t-t_0)}e^{-i\mathbf{H}(t-t_0)}=\crea ape^{iE_\mathbf p(t-t_0)}$. Similarly for $\annhil ap$, we have $\mathbf{H}^n\annhil ap=\annhil ap(\mathbf{H}-E_\mathbf p)^n$. It is trivial to obtain the referenced equation with these identities in hand.
+In those lines we used $\comm{\crea ap}{\mathbf{H}^{n-1}}=\crea ap(\mathbf{H}+E_\mathbf{p})^{n-1}-\crea ap\mathbf{H}^{n-1}$ so as to inductively prove this identity for arbitrary $n$. Note that the essence of this commutation relation is to tell that $\mathbf{H}^n\crea ap=\crea ap(\mathbf{H}+E_\mathbf p)^n$. Then, $e^{i\mathbf{H}(t-t_0)}\crea{a}{p}e^{-i\mathbf{H}(t-t_0)}=\crea ape^{i(\mathbf{H}+E_\mathbf p)(t-t_0)}e^{-i\mathbf{H}(t-t_0)}=\crea ape^{iE_\mathbf p(t-t_0)}$. Similarly for $\annhil ap$, we have $\mathbf{H}^n\annhil ap=\annhil ap(\mathbf{H}-E_\mathbf p)^n$. These phases give the factors $e^{-ip\cdot x}$ and $e^{ip\cdot x}$ in the [mode expansion of the field at time $t$](#scalar-field-mode-expansion).
 
 Good, now we have the field operator for any time and at any point. Why don't we check their commutator, so we can verify the claimed fact that QFT is causal? Let's do it.
 
-$$
+$$ #scalar-field-commutator
 \begin{aligned}
     \comm{\phi(x)}{\phi(y)}&=\frac{1}{(2\pi)^6}\comm{\int\frac{d^3\mathbf{p}}{\sqrt{2E_\mathbf{p}}}\left(a_\mathbf{p}e^{-ip\cdot x}+a^\dagger_\mathbf{p}e^{ip\cdot x}\right)}{\int\frac{d^3\mathbf{p^\prime}}{\sqrt{2E_\mathbf{p^\prime}}}\left(a_\mathbf{p^\prime}e^{-ip^\prime\cdot y}+a^\dagger_\mathbf{p^\prime}e^{ip^\prime\cdot y}\right)}\\
     &=\frac1{(2\pi)^6}\iint\frac{d^3\mathbf{p}}{\sqrt{2E_\mathbf{p}}}\frac{d^3\mathbf{p^\prime}}{\sqrt{2E_\mathbf{p^\prime}}}\left\{e^{-ip\cdot x+ip^\prime\cdot y}\comm{\annhil ap}{\crea{a}{p^\prime}}+e^{ip\cdot x-ip^\prime\cdot y}\comm{\crea a p}{\annhil a{p^\prime}}\right\}\\
@@ -146,11 +146,11 @@ $$
 
 We converted back to the manifestly Lorentz invariant on-shell measure for convenience. The point is to realize that we are integrating over the orbit of the proper, orthochronous Lorentz subgroup acting on a timelike(or lightlike, but we shall assume $m>0$ for simplicity) vector $p$. Schematically, this is represented as $\sum_\Lambda f(\left<\Lambda p, x-y\right>)$, where $p$ is some representative of the orbit, say $p=(m,0,0,0)$. Since $\Lambda$ are elements of the isometry group, $\sum_\Lambda f(\left<\Lambda p, x-y\right>)=\sum_\Lambda f(\left<p, \Lambda^{-1}(x-y)\right>)=\sum_\Lambda f(\left<p,\Lambda(x-y)\right>)$.
 
-This argument hints at how this commutator simplifies when $x-y$ is spacelike. When that is the case, there always exists an element $\Lambda$ in the proper, orthochronous Lorentz subgroup so that $y-x=\Lambda(x-y)$. Therefore, the subtraction in the referenced equation will cancel out pairwise, and thus the commutator is $0$. When $x-y$ is timelike, such an element fails to exist, and the commutator is generally non-zero. When $x-y$ is light-like, the result depends on whether $m>0$, and additional discussion is needed.[^1]
+This argument hints at how this commutator simplifies when $x-y$ is spacelike. When that is the case, there always exists an element $\Lambda$ in the proper, orthochronous Lorentz subgroup so that $y-x=\Lambda(x-y)$. The two exponentials in the [field commutator](#scalar-field-commutator) therefore have equal integrals, so the commutator vanishes. When $x-y$ is timelike, such an element fails to exist, and the commutator is generally non-zero. When $x-y$ is light-like, the result depends on whether $m>0$, and additional discussion is needed.[^1]
 
 The calculation guaranteed us that the basic causality is preserved in QFT: when conducting measurements on spacelike-separated points $x$ and $y$, the measurements will never interfere with each other (i.e., can be measured “simultaneously").
 
-As we notice, the commutator of the field operator is a $c$-number. In fact, we will discuss this quantity a lot in the following sections, which is worth further discussion. To begin with, we rewrite the referenced equation in another form.
+As we notice, the commutator of the field operator is a $c$-number. In fact, we will discuss this quantity a lot in the following sections, which is worth further discussion. We can write the two terms in the [commutator integral](#scalar-field-commutator) as $D(x-y)$ and $D(y-x)$, respectively, giving
 
 $$
 \begin{aligned}
@@ -225,7 +225,7 @@ For example, if we choose a path that picks up the two poles from above (see the
 
 A particularly useful propagator in QFT is the **Feynman propagator**. It is described by the pole prescription of picking the $-E_\mathbf{p}$ pole from below and the $E_\mathbf{p}$ pole from above (the figure below). This results in
 
-$$
+$$ #feynman-propagator-time-ordering
 D_F(x-y)=\begin{cases}
         D(x-y) & x^0>y^0\\
         D(y-x) & x^0<y^0
