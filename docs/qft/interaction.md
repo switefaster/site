@@ -56,9 +56,9 @@ The transformed Schrödinger equation can be solved iteratively by
 
 $$
 \begin{aligned}
-        \ket{\Psi(t)}_I&=\left(1+i\int_{t_0}^t H_{\text{int},I}(\tau)d\tau+i^2\int_{t_0}^t\int_{t_0}^\tau H_{\text{int},I}(\tau)H_{\text{int},I}(\tau^\prime)d\tau^\prime d\tau+\cdots\right)\ket{\Psi(t_0)}_I\\
-        &=\left(1+i\int_{t_0}^t H_{\text{int},I}(\tau)d\tau+\frac{i^2}{2!}\int_{t_0}^t\int_{t_0}^t T\left[H_{\text{int},I}(\tau)H_{\text{int},I}(\tau^\prime)\right]d\tau^\prime d\tau+\cdots\right)\ket{\Psi(t_0)}_I\\
-        &=T\left[\exp{\left\{i\int_{t_0}^t H_{\text{int},I}(\tau) d\tau\right\}}\right]\ket{\Psi(t_0)}_I
+        \ket{\Psi(t)}_I&=\left(1-i\int_{t_0}^t H_{\text{int},I}(\tau)d\tau+(-i)^2\int_{t_0}^t\int_{t_0}^\tau H_{\text{int},I}(\tau)H_{\text{int},I}(\tau^\prime)d\tau^\prime d\tau+\cdots\right)\ket{\Psi(t_0)}_I\\
+        &=\left(1-i\int_{t_0}^t H_{\text{int},I}(\tau)d\tau+\frac{(-i)^2}{2!}\int_{t_0}^t\int_{t_0}^t T\left[H_{\text{int},I}(\tau)H_{\text{int},I}(\tau^\prime)\right]d\tau^\prime d\tau+\cdots\right)\ket{\Psi(t_0)}_I\\
+        &=T\left[\exp{\left\{-i\int_{t_0}^t H_{\text{int},I}(\tau) d\tau\right\}}\right]\ket{\Psi(t_0)}_I
     \end{aligned}
 $$
 
@@ -87,7 +87,7 @@ But we also run into our first problem: what is the vacuum now? Note that we hav
 For convenience, we will denote the evolution operator by
 
 $$
-U(t,t_0)\equiv T\left[\exp{\left\{i\int_{t_0}^t \mathbf{H}_{\text{int}}(\tau) d\tau\right\}}\right]
+U(t,t_0)\equiv T\left[\exp{\left\{-i\int_{t_0}^t \mathbf{H}_{\text{int}}(\tau) d\tau\right\}}\right]
 $$
 
 and the energy eigenstate of the full Hamiltonian by $\ket{\Omega}$ and $\ket{n}\,n\geq1$. Then if we evolve the free vacuum $\ket{0}$
