@@ -155,7 +155,7 @@ $$
 \begin{aligned}
         &\lim_{T\to (1-i\epsilon)\infty}\frac{\bra{0}U(T,t)U(x^0,t)^\dagger\phi(x)U(x^0,t)U(y^0,t)^\dagger\phi(y)U(y^0,t)U(t,-T)\ket{0}}{\left|\braket{\Omega}{0}\right|^2e^{-2iE_0T}}\\
         =&\lim_{T\to (1-i\epsilon)\infty}\frac{\bra{0}U(T,x^0)\phi(x)U(x^0,y^0)\phi(y)U(y^0,-T)\ket{0}}{\left|\braket{\Omega}{0}\right|^2e^{-2iE_0T}}\\
-        =&\lim_{T\to (1-i\epsilon)\infty}\frac{\bra{0}T\left[\phi(x)\phi(y)\exp{\left\{i\int_{-T}^T \mathbf{H}_{\text{int}}(\tau) d\tau\right\}}\right]\ket{0}}{\left|\braket{\Omega}{0}\right|^2e^{-2iE_0T}}
+        =&\lim_{T\to (1-i\epsilon)\infty}\frac{\bra{0}T\left[\phi(x)\phi(y)\exp{\left\{-i\int_{-T}^T \mathbf{H}_{\text{int}}(\tau) d\tau\right\}}\right]\ket{0}}{\left|\braket{\Omega}{0}\right|^2e^{-2iE_0T}}
     \end{aligned}
 $$
 
@@ -261,8 +261,8 @@ For example, expanding the numerator of the [normalized two-point function](#nor
 
 $$
 \begin{aligned}
-    \bra{0}T\left[\phi(x)\phi(y)\left\{1+i\int_{-T}^T\mathbf{H}_\text{int}(\tau)d\tau\right\}\right]\ket{0}&=\bra{0}T\left[\phi(x)\phi(y)\right]\ket{0}\\+\frac{i\lambda}{4!}\int_{-T}^T\int d\tau d^3\mathbf{z}\bra{0}&T\left[\phi(x)\phi(y)\phi(\tau,\mathbf{z})\phi(\tau,\mathbf{z})\phi(\tau,\mathbf{z})\phi(\tau,\mathbf{z})\right]\ket{0}\\
-    =D_F(x-y)+\frac{i\lambda}{4!}\int d^4z&\cancel{\bra{0}}\left\{\nomo{\wick{\c1\phi(x)\c1\phi(y)\c1\phi(z)\c1\phi(z)\c1\phi(z)\c1\phi(z)}}+\cdots\right\}\cancel{\ket{0}}\\
+    \bra{0}T\left[\phi(x)\phi(y)\left\{1-i\int_{-T}^T\mathbf{H}_\text{int}(\tau)d\tau\right\}\right]\ket{0}&=\bra{0}T\left[\phi(x)\phi(y)\right]\ket{0}\\-\frac{i\lambda}{4!}\int_{-T}^T\int d\tau d^3\mathbf{z}\bra{0}&T\left[\phi(x)\phi(y)\phi(\tau,\mathbf{z})\phi(\tau,\mathbf{z})\phi(\tau,\mathbf{z})\phi(\tau,\mathbf{z})\right]\ket{0}\\
+    =D_F(x-y)-\frac{i\lambda}{4!}\int d^4z&\cancel{\bra{0}}\left\{\nomo{\wick{\c1\phi(x)\c1\phi(y)\c1\phi(z)\c1\phi(z)\c1\phi(z)\c1\phi(z)}}+\cdots\right\}\cancel{\ket{0}}\\
 \end{aligned}
 $$
 
